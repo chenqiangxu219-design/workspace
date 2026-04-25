@@ -1,0 +1,114 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- 顶部用户卡片 -->
+  <view class="user-card" wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"></image>
+    <view class="user-info">
+      <text class="name">{{userInfo.name || '新用户'}}</text>
+      <text class="phone">{{userInfo.phone || '未绑定手机号'}}</text>
+    </view>
+    <button class="profile-btn" bindtap="goToProfile">完善资料</button>
+  </view>
+
+  <!-- 快速操作区域 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="quickRecordHealth">
+      <image class="action-icon" src="/images/quick-record.png"></image>
+      <text class="action-text">快速记录</text>
+    </view>
+    <view class="action-item" bindtap="goToMedication">
+      <image class="action-icon" src="/images/quick-med.png"></image>
+      <text class="action-text">用药提醒</text>
+    </view>
+    <view class="action-item" bindtap="goToCommunity">
+      <image class="action-icon" src="/images/quick-community.png"></image>
+      <text class="action-text">病友交流</text>
+    </view>
+  </view>
+
+  <!-- 健康数据概览 -->
+  <view class="health-overview" wx:if="{{healthData}}">
+    <view class="section-title">
+      <text>健康数据概览</text>
+      <text class="more" bindtap="goToHealth">查看更多 ></text>
+    </view>
+    <view class="health-cards">
+      <view class="health-card">
+        <text class="card-label">血压</text>
+        <text class="card-value">{{healthData.blood_pressure || '--/--'}}</text>
+      </view>
+      <view class="health-card">
+        <text class="card-label">血糖</text>
+        <text class="card-value">{{healthData.blood_sugar || '--'}}</text>
+      </view>
+      <view class="health-card">
+        <text class="card-label">体重</text>
+        <text class="card-value">{{healthData.weight || '--'}}kg</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用药提醒 -->
+  <view class="medication-reminder" wx:if="{{todayMedications.length > 0}}">
+    <view class="section-title">
+      <text>今日用药提醒</text>
+      <text class="more" bindtap="goToMedication">管理用药 ></text>
+    </view>
+    <view class="medication-list">
+      <view class="medication-item" wx:for="{{todayMedications}}" wx:key="id">
+        <view class="med-info">
+          <text class="med-name">{{item.name}}</text>
+          <text class="med-dosage">{{item.dosage}}</text>
+        </view>
+        <text class="med-time">{{item.reminder_time}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 社群动态 -->
+  <view class="community-feed" wx:if="{{communityPosts.length > 0}}">
+    <view class="section-title">
+      <text>病友圈动态</text>
+      <text class="more" bindtap="goToCommunity">查看全部 ></text>
+    </view>
+    <view class="post-list">
+      <view class="post-item" wx:for="{{communityPosts}}" wx:key="id" bindtap="goToPostDetail" data-id="{{item.id}}">
+        <view class="post-header">
+          <image class="post-avatar" src="{{item.avatar || '/images/default-avatar.png'}}"></image>
+          <text class="post-author">{{item.author}}</text>
+          <text class="post-time">{{item.created_at}}</text>
+        </view>
+        <text class="post-content">{{item.content}}</text>
+        <view class="post-stats">
+          <text class="stat">👍 {{item.likes}}</text>
+          <text class="stat">💬 {{item.comments}}</text>
+        </view>
+      </view>
+    </view>
+  </div>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <image class="empty-icon" src="/images/empty.png"></image>
+    <text class="empty-text">暂无数据</text>
+    <button class="empty-btn" bindtap="startUsing">开始使用</button>
+  </view>
+
+  <!-- 问卷入口 -->
+  <view class="survey-entry" bindtap="goToSurvey">
+    <image class="survey-icon" src="/images/survey.png"></image>
+    <text class="survey-text">填写问卷，帮助我们更好地为您服务</text>
+  </view>
+</view>
+
+<!-- 登录弹窗 -->
+<view class="login-modal" wx:if="{{showLoginModal}}">
+  <view class="modal-content">
+    <text class="modal-title">登录</text>
+    <text class="modal-desc">登录后可以使用更多功能</text>
+    <view class="modal-buttons">
+      <button class="modal-btn cancel" bindtap="hideLogin">取消</button>
+      <button class="modal-btn confirm" open-type="getPhoneNumber" bindgetphonenumber="wxLogin">微信登录</button>
+    </view>
+  </view>
+</view>

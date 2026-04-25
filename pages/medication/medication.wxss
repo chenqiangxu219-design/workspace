@@ -1,0 +1,343 @@
+/* 用药管理页面样式 */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 20rpx;
+}
+
+/* 提醒卡片 */
+.reminder-card {
+  background: linear-gradient(135deg, #ff6b6b, #ff5252);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  color: white;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.3);
+}
+
+.reminder-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.reminder-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+}
+
+.reminder-title {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.reminder-count {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.medication-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.med-item {
+  background: rgba(255,255,255,0.2);
+  padding: 12rpx 20rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.med-name {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.med-time {
+  font-size: 22rpx;
+  opacity: 0.9;
+}
+
+/* 用药统计 */
+.medication-stats {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+}
+
+.stat-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff6b6b;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 功能区域 */
+.function-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.function-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+}
+
+.function-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.function-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 12rpx;
+}
+
+.function-text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+/* 活跃药品列表 */
+.active-medications {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.medication-list {
+  margin-top: 20rpx;
+}
+
+.medication-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.medication-main {
+  flex: 1;
+}
+
+.medication-info {
+  margin-bottom: 12rpx;
+}
+
+.medication-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.medication-dosage {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.medication-schedule {
+  display: flex;
+  gap: 20rpx;
+}
+
+.schedule-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.schedule-time {
+  font-size: 24rpx;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.medication-status {
+  margin-left: 20rpx;
+}
+
+.status-badge {
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 20rpx;
+  font-weight: bold;
+}
+
+.status-badge.active {
+  background: #07c160;
+  color: white;
+}
+
+.status-badge.inactive {
+  background: #ccc;
+  color: white;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  background: #ff6b6b;
+  color: white;
+  border-radius: 40rpx;
+  padding: 20rpx 60rpx;
+  font-size: 28rpx;
+}
+
+/* 添加药品弹窗 */
+.modal-content {
+  background: white;
+  border-radius: 24rpx;
+  width: 90%;
+  max-width: 700rpx;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.close-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+.form-section {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.input {
+  width: 100%;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.picker {
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  padding: 16rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.checkbox {
+  margin-right: 12rpx;
+}
+
+.checkbox-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 150rpx;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.submit-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  margin-top: 40rpx;
+}

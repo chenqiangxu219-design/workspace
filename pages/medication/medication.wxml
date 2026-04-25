@@ -1,0 +1,169 @@
+<!-- 用药管理页面 -->
+<view class="container">
+  <!-- 顶部提醒卡片 -->
+  <view class="reminder-card" wx:if="{{todayMedications.length > 0}}">
+    <view class="reminder-header">
+      <image class="reminder-icon" src="/images/reminder.png"></image>
+      <text class="reminder-title">今日用药提醒</text>
+      <text class="reminder-count">{{todayMedications.length}}种药品</text>
+    </view>
+    <view class="medication-preview">
+      <view class="med-item" wx:for="{{todayMedications}}" wx:key="id">
+        <text class="med-name">{{item.name}}</text>
+        <text class="med-time">{{item.reminder_time}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用药统计 -->
+  <view class="medication-stats">
+    <view class="stat-card">
+      <text class="stat-number">{{stats.totalMedications}}</text>
+      <text class="stat-label">总药品数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-number">{{stats.todayMedications}}</text>
+      <text class="stat-label">今日用药</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-number">{{stats.complianceRate}}%</text>
+      <text class="stat-label">依从性</text>
+    </view>
+  </view>
+
+  <!-- 功能区域 -->
+  <view class="function-section">
+    <view class="section-header">
+      <text class="section-title">用药管理</text>
+    </view>
+    <view class="function-grid">
+      <view class="function-item" bindtap="addMedication">
+        <image class="function-icon" src="/images/add-med.png"></image>
+        <text class="function-text">添加药品</text>
+      </view>
+      <view class="function-item" bindtap="viewMedicationList">
+        <image class="function-icon" src="/images/med-list.png"></image>
+        <text class="function-text">药品列表</text>
+      </view>
+      <view class="function-item" bindtap="viewReminderSettings">
+        <image class="function-icon" src="/images/reminder-setting.png"></image>
+        <text class="function-text">提醒设置</text>
+      </view>
+      <view class="function-item" bindtap="viewMedicationHistory">
+        <image class="function-icon" src="/images/history.png"></image>
+        <text class="function-text">用药历史</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活跃药品列表 -->
+  <view class="active-medications">
+    <view class="section-header">
+      <text class="section-title">活跃药品</text>
+      <text class="section-action" bindtap="viewAllMedications">查看全部</text>
+    </view>
+    <view class="medication-list">
+      <view class="medication-item" wx:for="{{activeMedications}}" wx:key="id" bindtap="viewMedicationDetail" data-id="{{item.id}}">
+        <view class="medication-main">
+          <view class="medication-info">
+            <text class="medication-name">{{item.name}}</text>
+            <text class="medication-dosage">{{item.dosage}}</text>
+          </view>
+          <view class="medication-schedule">
+            <text class="schedule-text">{{item.frequency}}</text>
+            <text class="schedule-time">{{item.next_reminder}}</text>
+          </view>
+        </view>
+        <view class="medication-status">
+          <text class="status-badge active" wx:if="{{item.is_active}}">活跃</text>
+          <text class="status-badge inactive" wx:else>暂停</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{activeMedications.length === 0}}">
+    <image class="empty-icon" src="/images/empty-med.png"></image>
+    <text class="empty-text">暂无用药记录</text>
+    <button class="empty-btn" bindtap="addFirstMedication">添加第一种药品</button>
+  </view>
+</view>
+
+<!-- 添加药品弹窗 -->
+<view class="modal-mask" wx:if="{{showAddModal}}">
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{modalTitle}}</text>
+      <image class="close-icon" src="/images/close.png" bindtap="closeAddModal"></image>
+    </view>
+    <view class="modal-body">
+      <form bindsubmit="submitMedication">
+        <view class="form-section">
+          <text class="form-label">药品名称 *</text>
+          <input class="input" name="name" placeholder="输入药品名称" value="{{formData.name}}" bindinput="updateForm" data-field="name" required />
+        </view>
+        
+        <view class="form-section">
+          <text class="form-label">剂量</text>
+          <input class="input" name="dosage" placeholder="如：1片、5mg、10ml" value="{{formData.dosage}}" bindinput="updateForm" data-field="dosage" />
+        </view>
+        
+        <view class="form-section">
+          <text class="form-label">服用频率 *</text>
+          <picker name="frequency" value="{{frequencyIndex}}" range="{{frequencyOptions}}" bindchange="onFrequencyChange">
+            <view class="picker">
+              <text class="picker-text">{{frequencyOptions[frequencyIndex] || '请选择服用频率'}}</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="form-section">
+          <text class="form-label">提醒时间</text>
+          <view class="time-grid">
+            <view class="time-item" wx:for="{{reminderTimes}}" wx:key="index" wx:for-item="time">
+              <label class="checkbox-label">
+                <checkbox class="checkbox" value="{{time.value}}" checked="{{time.checked}}" bindtap="toggleReminderTime" data-index="{{index}}" />
+                <text class="checkbox-text">{{time.label}}</text>
+              </label>
+            </view>
+          </view>
+        </view>
+        
+        <view class="form-section">
+          <text class="form-label">用药时间</text>
+          <picker name="time_of_day" value="{{timeOfDayIndex}}" range="{{timeOfDayOptions}}" bindchange="onTimeOfDayChange">
+            <view class="picker">
+              <text class="picker-text">{{timeOfDayOptions[timeOfDayIndex] || '请选择用药时间'}}</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="form-section">
+          <text class="form-label">开始日期</text>
+          <picker name="start_date" mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+            <view class="picker">
+              <text class="picker-text">{{startDate || '请选择开始日期'}}</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="form-section">
+          <text class="form-label">结束日期（可选）</text>
+          <picker name="end_date" mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+            <view class="picker">
+              <text class="picker-text">{{endDate || '长期用药'}}</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="form-section">
+          <text class="form-label">备注（可选）</text>
+          <textarea class="textarea" name="notes" placeholder="用药说明、注意事项等" value="{{formData.notes}}" bindinput="updateForm" data-field="notes"></textarea>
+        </view>
+        
+        <button class="submit-btn" formType="submit">保存药品</button>
+      </form>
+    </view>
+  </view>
+</view>

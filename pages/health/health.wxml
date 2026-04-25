@@ -1,0 +1,126 @@
+<!-- 健康记录页面 -->
+<view class="container">
+  <!-- 顶部统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-item" bindtap="goToBloodPressure">
+      <text class="stat-value">{{stats.bloodPressure.avg || '--'}}</text>
+      <text class="stat-label">平均血压</text>
+      <text class="stat-trend">{{stats.bloodPressure.trend || 'stable'}}</text>
+    </view>
+    <view class="stat-item" bindtap="goToBloodSugar">
+      <text class="stat-value">{{stats.bloodSugar.avg || '--'}}</text>
+      <text class="stat-label">平均血糖</text>
+      <text class="stat-trend">{{stats.bloodSugar.trend || 'stable'}}</text>
+    </view>
+    <view class="stat-item" bindtap="goToWeight">
+      <text class="stat-value">{{stats.weight.avg || '--'}}</text>
+      <text class="stat-label">平均体重</text>
+      <text class="stat-trend">{{stats.weight.trend || 'stable'}}</text>
+    </view>
+  </view>
+
+  <!-- 快速记录区域 -->
+  <view class="quick-record">
+    <view class="section-header">
+      <text class="section-title">快速记录</text>
+      <text class="section-subtitle">今日：{{todayDate}}</text>
+    </view>
+    <view class="record-grid">
+      <view class="record-item" bindtap="quickRecordBloodPressure">
+        <image class="record-icon" src="/images/bp.png"></image>
+        <text class="record-text">血压</text>
+      </view>
+      <view class="record-item" bindtap="quickRecordBloodSugar">
+        <image class="record-icon" src="/images/bs.png"></image>
+        <text class="record-text">血糖</text>
+      </view>
+      <view class="record-item" bindtap="quickRecordWeight">
+        <image class="record-icon" src="/images/weight.png"></image>
+        <text class="record-text">体重</text>
+      </view>
+      <view class="record-item" bindtap="quickRecordUrine">
+        <image class="record-icon" src="/images/urine.png"></image>
+        <text class="record-text">尿量</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近记录列表 -->
+  <view class="recent-records">
+    <view class="section-header">
+      <text class="section-title">最近记录</text>
+      <text class="section-action" bindtap="viewAllRecords">查看全部</text>
+    </view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{recentRecords}}" wx:key="id" bindtap="viewRecordDetail" data-id="{{item.id}}">
+        <view class="record-main">
+          <view class="record-date">{{item.record_date}}</view>
+          <view class="record-values">
+            <text class="value-item" wx:if="{{item.blood_pressure}}">血压: {{item.blood_pressure}}</text>
+            <text class="value-item" wx:if="{{item.blood_sugar}}">血糖: {{item.blood_sugar}}</text>
+            <text class="value-item" wx:if="{{item.weight}}">体重: {{item.weight}}kg</text>
+            <text class="value-item" wx:if="{{item.urine_volume}}">尿量: {{item.urine_volume}}ml</text>
+          </view>
+        </view>
+        <image class="arrow-icon" src="/images/arrow-right.png"></image>
+      </view>
+    </view>
+  </div>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{recentRecords.length === 0}}">
+    <image class="empty-icon" src="/images/empty-health.png"></image>
+    <text class="empty-text">暂无健康记录</text>
+    <button class="empty-btn" bindtap="startRecording">开始记录</button>
+  </view>
+</view>
+
+<!-- 快速记录弹窗 -->
+<view class="modal-mask" wx:if="{{showQuickModal}}">
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{quickModalTitle}}</text>
+      <image class="close-icon" src="/images/close.png" bindtap="closeQuickModal"></image>
+    </view>
+    <view class="modal-body">
+      <form bindsubmit="submitQuickRecord">
+        <!-- 血压记录 -->
+        <view class="form-section" wx:if="{{quickType === 'bloodPressure'}}">
+          <text class="form-label">血压 (mmHg)</text>
+          <view class="input-group">
+            <input class="input" name="systolic" placeholder="收缩压" type="number" value="{{quickForm.systolic}}" bindinput="updateQuickForm" data-field="systolic"/>
+            <text class="input-separator">/</text>
+            <input class="input" name="diastolic" placeholder="舒张压" type="number" value="{{quickForm.diastolic}}" bindinput="updateQuickForm" data-field="diastolic"/>
+          </view>
+        </view>
+        
+        <!-- 血糖记录 -->
+        <view class="form-section" wx:if="{{quickType === 'bloodSugar'}}">
+          <text class="form-label">血糖 (mmol/L)</text>
+          <input class="input" name="blood_sugar" placeholder="输入血糖值" type="digit" value="{{quickForm.blood_sugar}}" bindinput="updateQuickForm" data-field="blood_sugar"/>
+          <text class="form-hint">餐前正常值：3.9-6.1 mmol/L</text>
+        </view>
+        
+        <!-- 体重记录 -->
+        <view class="form-section" wx:if="{{quickType === 'weight'}}">
+          <text class="form-label">体重 (kg)</text>
+          <input class="input" name="weight" placeholder="输入体重" type="digit" value="{{quickForm.weight}}" bindinput="updateQuickForm" data-field="weight"/>
+        </view>
+        
+        <!-- 尿量记录 -->
+        <view class="form-section" wx:if="{{quickType === 'urine'}}">
+          <text class="form-label">尿量 (ml)</text>
+          <input class="input" name="urine_volume" placeholder="输入24小时尿量" type="number" value="{{quickForm.urine_volume}}" bindinput="updateQuickForm" data-field="urine_volume"/>
+        </view>
+        
+        <!-- 备注 -->
+        <view class="form-section">
+          <text class="form-label">备注 (可选)</text>
+          <textarea class="textarea" name="notes" placeholder="添加备注信息" value="{{quickForm.notes}}" bindinput="updateQuickForm" data-field="notes"></textarea>
+        </view>
+        
+        <button class="submit-btn" formType="submit">保存记录</button>
+      </form>
+    </view>
+  </view>
+</view>

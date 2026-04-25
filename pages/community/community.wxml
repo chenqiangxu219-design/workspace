@@ -1,0 +1,137 @@
+<!-- 社群页面 -->
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header-tabs">
+    <view class="tab-item {{activeTab === 'feed' ? 'active' : ''}}" bindtap="switchTab" data-tab="feed">
+      <text class="tab-text">动态</text>
+    </view>
+    <view class="tab-item {{activeTab === 'posts' ? 'active' : ''}}" bindtap="switchTab" data-tab="posts">
+      <text class="tab-text">帖子</text>
+    </view>
+    <view class="tab-item {{activeTab === 'qa' ? 'active' : ''}}" bindtap="switchTab" data-tab="qa">
+      <text class="tab-text">问答</text>
+    </view>
+    <view class="tab-item {{activeTab === 'support' ? 'active' : ''}}" bindtap="switchTab" data-tab="support">
+      <text class="tab-text">支持</text>
+    </view>
+  </view>
+
+  <!-- 发布区域 -->
+  <view class="post-section">
+    <view class="post-input-area" bindtap="createPost">
+      <image class="user-avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"></image>
+      <view class="input-placeholder">
+        <text class="placeholder-text">分享你的经验或提问...</text>
+      </view>
+      <image class="post-icon" src="/images/post.png"></image>
+    </view>
+  </view>
+
+  <!-- 动态列表 -->
+  <view class="feed-list" wx:if="{{activeTab === 'feed'}}">
+    <view class="post-card" wx:for="{{feedList}}" wx:key="id" bindtap="viewPostDetail" data-id="{{item.id}}">
+      <view class="post-header">
+        <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}"></image>
+        <view class="user-info">
+          <text class="username">{{item.username}}</text>
+          <text class="post-time">{{item.post_time}}</text>
+        </view>
+        <view class="post-type">
+          <text class="type-badge">{{item.post_type}}</text>
+        </view>
+      </view>
+      <view class="post-content">
+        <text class="content-text">{{item.content}}</text>
+        <view class="content-images" wx:if="{{item.images && item.images.length > 0}}">
+          <image class="post-image" wx:for="{{item.images}}" wx:key="index" src="{{item}}" mode="aspectFill"></image>
+        </view>
+      </view>
+      <view class="post-stats">
+        <view class="stat-item" bindtap="likePost" data-id="{{item.id}}">
+          <image class="stat-icon" src="{{item.is_liked ? '/images/like-active.png' : '/images/like.png'}}"></image>
+          <text class="stat-number">{{item.likes}}</text>
+        </view>
+        <view class="stat-item" bindtap="commentPost" data-id="{{item.id}}">
+          <image class="stat-icon" src="/images/comment.png"></image>
+          <text class="stat-number">{{item.comments}}</text>
+        </view>
+        <view class="stat-item" bindtap="sharePost" data-id="{{item.id}}">
+          <image class="stat-icon" src="/images/share.png"></image>
+          <text class="stat-text">分享</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 帖子列表 -->
+  <view class="post-list" wx:if="{{activeTab === 'posts'}}">
+    <view class="post-card" wx:for="{{postList}}" wx:key="id" bindtap="viewPostDetail" data-id="{{item.id}}">
+      <view class="post-header">
+        <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}"></image>
+        <view class="user-info">
+          <text class="username">{{item.username}}</text>
+          <text class="post-time">{{item.post_time}}</text>
+        </view>
+      </view>
+      <view class="post-title" wx:if="{{item.title}}">
+        <text class="title-text">{{item.title}}</text>
+      </view>
+      <view class="post-content">
+        <text class="content-text">{{item.content}}</text>
+      </view>
+      <view class="post-stats">
+        <view class="stat-item">
+          <image class="stat-icon" src="/images/view.png"></image>
+          <text class="stat-number">{{item.views}}</text>
+        </view>
+        <view class="stat-item">
+          <image class="stat-icon" src="/images/like.png"></image>
+          <text class="stat-number">{{item.likes}}</text>
+        </view>
+        <view class="stat-item">
+          <image class="stat-icon" src="/images/comment.png"></image>
+          <text class="stat-number">{{item.comments}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 问答列表 -->
+  <view class="qa-list" wx:if="{{activeTab === 'qa'}}">
+    <view class="qa-card" wx:for="{{qaList}}" wx:key="id" bindtap="viewQaDetail" data-id="{{item.id}}">
+      <view class="qa-header">
+        <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}"></image>
+        <view class="qa-info">
+          <text class="question-text">{{item.question}}</text>
+          <text class="answer-count">{{item.answers}}个回答</text>
+        </view>
+      </view>
+      <view class="qa-status">
+        <text class="status-badge {{item.status}}">{{item.status === 'solved' ? '已解决' : '待解决'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支持列表 -->
+  <view class="support-list" wx:if="{{activeTab === 'support'}}">
+    <view class="support-card" wx:for="{{supportList}}" wx:key="id" bindtap="viewSupportDetail" data-id="{{item.id}}">
+      <view class="support-header">
+        <image class="support-icon" src="/images/support.png"></image>
+        <view class="support-info">
+          <text class="support-title">{{item.title}}</text>
+          <text class="support-desc">{{item.desc}}</text>
+        </view>
+      </view>
+      <view class="support-action">
+        <button class="action-btn">{{item.action_text}}</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{currentList.length === 0}}">
+    <image class="empty-icon" src="/images/empty-community.png"></image>
+    <text class="empty-text">暂无{{tabNames[activeTab]}}内容</text>
+    <button class="empty-btn" bindtap="createFirstPost">发布第一个{{tabNames[activeTab]}}</button>
+  </view>
+</view>
